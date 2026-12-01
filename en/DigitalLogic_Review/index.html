@@ -13,6 +13,10 @@
         <link rel="canonical" href="https://cs207digitallogic.github.io/site/en/DigitalLogic_Review/">
       
       
+        <link rel="prev" href="../DigitalLogic_StopwatchIntegration/">
+      
+      
+        <link rel="next" href="../projects/">
       
       
         
@@ -27,7 +31,7 @@
     
     
       
-        <title>DigitalLogic Review - Digital Logic Course</title>
+        <title>Review - Digital Logic Course</title>
       
     
     
@@ -112,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              DigitalLogic Review
+              Review
             
           </span>
         </div>
@@ -254,10 +258,12 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
+      <li class="md-tabs__item md-tabs__item--active">
         <a href="../DigitalLogic_EnvironmentSetup/" class="md-tabs__link">
           
   
@@ -403,24 +409,29 @@
       
   
   
+    
   
   
+  
     
     
     
     
-      
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
             
   
   
@@ -438,7 +449,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_2">
             <span class="md-nav__icon md-icon"></span>
             
@@ -736,6 +747,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../DigitalLogic_Memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 11: Memory Design and IP Cores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../DigitalLogic_StopwatchCore/" class="md-nav__link">
         
   
@@ -743,7 +782,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 11 Demo: Stopwatch Core
+    Demo1: Stopwatch Core
   
 
     
@@ -771,7 +810,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 12 Demo: Stopwatch Control
+    Demo2: Stopwatch Control
   
 
     
@@ -799,7 +838,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 13 Demo: System Integration
+    Demo3: System Integration
   
 
     
@@ -817,17 +856,44 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../DigitalLogic_Memory/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Lab 14: Memory Design and IP Cores
+    Review
   
 
     
@@ -836,6 +902,331 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning Objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-verilog-design-essentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Verilog Design Essentials
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Verilog Design Essentials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-core-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Core Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-design-code-and-simulation-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Design Code and Simulation Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-dut-vs-testbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 DUT vs. Testbench
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-finite-state-machines-fsms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Finite-State Machines (FSMs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-modeling-styles-and-behavioral-statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Modeling Styles and Behavioral Statements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Modeling Styles and Behavioral Statements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-three-modeling-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Three Modeling Levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-if-else-and-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 if-else and Priority
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-case-and-complete-branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 case and Complete Branches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-assignments-constants-and-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Assignments, Constants, and Variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Assignments, Constants, and Variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-three-assignment-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Three Assignment Forms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-numeric-constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Numeric Constants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-wire-vs-reg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 wire vs. reg
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-operators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Operators
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Operators">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-concatenation-and-replication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Concatenation and Replication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-conditions-and-logical-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Conditions and Logical Values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-common-pitfalls-and-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common Pitfalls and Fixes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Common Pitfalls and Fixes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-design-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Design Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-combinational-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Combinational Loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-multiple-drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Multiple Drivers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-review-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Review Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
