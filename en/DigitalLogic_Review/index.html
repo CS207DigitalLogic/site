@@ -1,0 +1,1641 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Digital Logic Laboratory Course Materials">
+      
+      
+      
+        <link rel="canonical" href="https://cs207digitallogic.github.io/site/en/DigitalLogic_Review/">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="../../DigitalLogic_Review/" hreflang="zh">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>DigitalLogic Review - Digital Logic Course</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#verilog-review-and-common-design-pitfalls" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../" title="Digital Logic Course" class="md-header__button md-logo" aria-label="Digital Logic Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Digital Logic Course
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DigitalLogic Review
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../DigitalLogic_Review/" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://cs207digitallogic.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repository
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DigitalLogic_EnvironmentSetup/" class="md-tabs__link">
+          
+  
+  
+  Labs
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../projects/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Projects
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../links/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  OJ Platforms
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Course Resources
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="Digital Logic Course" class="md-nav__button md-logo" aria-label="Digital Logic Course" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Digital Logic Course
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://cs207digitallogic.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repository
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labs
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Labs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_EnvironmentSetup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1: Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_VerilogBasics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2: Verilog Basics and Structural Modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_Dataflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3: Dataflow Modeling and FPGA Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_BehaviorModeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4: Behavioral Modeling and Seven-Segment Display
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_SequentialLogic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 5: Sequential Logic—Counters and Clock Dividers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_DynamicDisplay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 6: Multiplexed Display—Chasing LEDs and Seven-Segment Displays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_ButtonDebounce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 7: Button Debouncing and Edge Detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_StateMachine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 8: State Machines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_ModuleIntegration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 9: Module Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_UART/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 10: UART
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_StopwatchCore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 11 Demo: Stopwatch Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_StopwatchControl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 12 Demo: Stopwatch Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_StopwatchIntegration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 13 Demo: System Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_Memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 14: Memory Design and IP Cores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OJ Platforms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning Objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-verilog-design-essentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Verilog Design Essentials
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Verilog Design Essentials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-core-concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Core Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-design-code-and-simulation-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Design Code and Simulation Code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-dut-vs-testbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 DUT vs. Testbench
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-finite-state-machines-fsms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Finite-State Machines (FSMs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-modeling-styles-and-behavioral-statements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Modeling Styles and Behavioral Statements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Modeling Styles and Behavioral Statements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-three-modeling-levels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Three Modeling Levels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-if-else-and-priority" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 if-else and Priority
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-case-and-complete-branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 case and Complete Branches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-assignments-constants-and-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Assignments, Constants, and Variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Assignments, Constants, and Variables">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-three-assignment-forms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Three Assignment Forms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-numeric-constants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Numeric Constants
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-wire-vs-reg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 wire vs. reg
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-operators" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Operators
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Operators">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-concatenation-and-replication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Concatenation and Replication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-conditions-and-logical-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Conditions and Logical Values
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-common-pitfalls-and-fixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Common Pitfalls and Fixes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Common Pitfalls and Fixes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-design-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Design Checklist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-combinational-loops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Combinational Loops
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-multiple-drivers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Multiple Drivers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-review-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Review Checklist
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div><div class="toc">
+<ul>
+<li><a href="#verilog-review-and-common-design-pitfalls">Verilog Review and Common Design Pitfalls</a><ul>
+<li><a href="#learning-objectives">Learning Objectives</a></li>
+<li><a href="#1-verilog-design-essentials">1. Verilog Design Essentials</a><ul>
+<li><a href="#11-core-concepts">1.1 Core Concepts</a></li>
+<li><a href="#12-design-code-and-simulation-code">1.2 Design Code and Simulation Code</a></li>
+<li><a href="#13-dut-vs-testbench">1.3 DUT vs. Testbench</a></li>
+<li><a href="#14-finite-state-machines-fsms">1.4 Finite-State Machines (FSMs)</a></li>
+</ul>
+</li>
+<li><a href="#2-modeling-styles-and-behavioral-statements">2. Modeling Styles and Behavioral Statements</a><ul>
+<li><a href="#21-three-modeling-levels">2.1 Three Modeling Levels</a></li>
+<li><a href="#22-if-else-and-priority">2.2 if-else and Priority</a></li>
+<li><a href="#23-case-and-complete-branches">2.3 case and Complete Branches</a></li>
+<li><a href="#24-loops">2.4 Loops</a></li>
+</ul>
+</li>
+<li><a href="#3-assignments-constants-and-variables">3. Assignments, Constants, and Variables</a><ul>
+<li><a href="#31-three-assignment-forms">3.1 Three Assignment Forms</a></li>
+<li><a href="#32-numeric-constants">3.2 Numeric Constants</a></li>
+<li><a href="#33-parameters">3.3 Parameters</a></li>
+<li><a href="#34-wire-vs-reg">3.4 wire vs. reg</a></li>
+<li><a href="#35-memory">3.5 Memory</a></li>
+</ul>
+</li>
+<li><a href="#4-operators">4. Operators</a><ul>
+<li><a href="#41-concatenation-and-replication">4.1 Concatenation and Replication</a></li>
+<li><a href="#42-conditions-and-logical-values">4.2 Conditions and Logical Values</a></li>
+</ul>
+</li>
+<li><a href="#5-common-pitfalls-and-fixes">5. Common Pitfalls and Fixes</a><ul>
+<li><a href="#51-design-checklist">5.1 Design Checklist</a></li>
+<li><a href="#52-combinational-loops">5.2 Combinational Loops</a></li>
+<li><a href="#53-multiple-drivers">5.3 Multiple Drivers</a></li>
+</ul>
+</li>
+<li><a href="#6-review-checklist">6. Review Checklist</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h1 id="verilog-review-and-common-design-pitfalls">Verilog Review and Common Design Pitfalls</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<ul>
+<li>Distinguish a design under test (DUT) from a testbench, and review modular design and finite-state machines.</li>
+<li>Review gate-level, dataflow, and behavioral modeling, including <code>if-else</code>, <code>case</code>, loops, and assignment statements.</li>
+<li>Use constants, <code>wire</code>, <code>reg</code>, memories, and the concatenation operator correctly.</li>
+<li>Recognize incomplete branches, combinational loops, and multiple drivers.</li>
+</ul>
+<hr>
+<h2 id="1-verilog-design-essentials">1. Verilog Design Essentials</h2>
+<h3 id="11-core-concepts">1.1 Core Concepts</h3>
+<ul>
+<li><strong>Design and verification:</strong> Distinguish the DUT from its testbench.</li>
+<li><strong>Structural design:</strong> A top-level module can instantiate submodules and connect them through ports.</li>
+<li><strong>Logic types:</strong> Combinational and sequential logic.</li>
+<li><strong>Statements:</strong> Continuous, blocking, and nonblocking assignments; <code>if-else</code>, <code>case</code>, and loops.</li>
+<li><strong>Data objects:</strong> <code>reg</code> and <code>wire</code>, variables and constants, number bases, and concatenation with <code>{}</code>.</li>
+</ul>
+<h3 id="12-design-code-and-simulation-code">1.2 Design Code and Simulation Code</h3>
+<p>When writing a DUT, make sure each construct can be mapped to the target hardware by your synthesis tool. System tasks such as <code>$display</code>, <code>$monitor</code>, <code>$strobe</code>, and <code>$finish</code> are for simulation and belong in the testbench. Synthesis support for <code>initial</code>, <code>fork...join</code>, UDPs, tasks, and functions depends on the particular construct and tool. Check the tool documentation and synthesis result before using them in a design.</p>
+<blockquote>
+<p><strong>Design guidance:</strong> Give the system a defined reset state. Use <code>case</code> for mutually exclusive choices when appropriate; deeply nested <code>if-else</code> statements may introduce priority and longer delays. Avoid mixing blocking and nonblocking assignments in one <code>always</code> block, and avoid assigning the same signal in multiple <code>always</code> blocks.</p>
+</blockquote>
+<h3 id="13-dut-vs-testbench">1.3 DUT vs. Testbench</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>DUT</th>
+<th>Testbench</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Implements the intended circuit</td>
+<td>Generates stimuli and checks DUT outputs</td>
+</tr>
+<tr>
+<td>Ports</td>
+<td>Usually has input and output ports</td>
+<td>A top-level testbench usually has no input or output ports</td>
+</tr>
+<tr>
+<td>Structure</td>
+<td>May be a top module that instantiates submodules</td>
+<td>Instantiates the DUT and connects test signals</td>
+</tr>
+<tr>
+<td>Synthesis</td>
+<td>Must be considered for hardware mapping</td>
+<td>Runs only in simulation and may use simulation constructs</td>
+</tr>
+</tbody>
+</table>
+<p>Examples of a structural module and a testbench:</p>
+<p><img alt="Structural module example" src="../../images/slide06_image04.png"></p>
+<p><img alt="Testbench example" src="../../images/slide06_image05.png"></p>
+<h3 id="14-finite-state-machines-fsms">1.4 Finite-State Machines (FSMs)</h3>
+<p>An FSM usually consists of <strong>next-state combinational logic, a state register, and output combinational logic</strong>. The state register updates on a clock edge; the next-state logic determines the following state from the current state and inputs.</p>
+<p><img alt="Moore FSM structure" src="../../images/slide07_image04.png"></p>
+<hr>
+<h2 id="2-modeling-styles-and-behavioral-statements">2. Modeling Styles and Behavioral Statements</h2>
+<h3 id="21-three-modeling-levels">2.1 Three Modeling Levels</h3>
+<table>
+<thead>
+<tr>
+<th>Style</th>
+<th>Perspective</th>
+<th>Typical constructs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gate-level</td>
+<td>Connect gates to describe the circuit structure</td>
+<td>Gate primitives such as <code>and</code>, <code>or</code>, <code>not</code>, <code>xor</code>, and <code>xnor</code></td>
+</tr>
+<tr>
+<td>Dataflow</td>
+<td>Describe data processing and flow between signals</td>
+<td>Continuous assignment with <code>assign</code>; distinguish logical from bitwise operators</td>
+</tr>
+<tr>
+<td>Behavioral</td>
+<td>Describe what the circuit does</td>
+<td><code>always</code> blocks; in traditional Verilog, declare a procedurally assigned target as <code>reg</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-if-else-and-priority">2.2 <code>if-else</code> and Priority</h3>
+<p>An <code>if-else</code> chain can express priority: conditions are checked from top to bottom. Deep nesting can create a long selection chain. If the choices are mutually exclusive and do not need priority, consider <code>case</code>.</p>
+<p><img alt="Counter code using if-else" src="../../images/slide09_image04.png"></p>
+<p><img alt="Counter simulation waveform" src="../../images/slide09_image05.png"></p>
+<blockquote>
+<p><strong>Note:</strong> Assign an output on every path through a combinational process. A missing <code>else</code> or another unassigned branch may cause synthesis to infer a latch.</p>
+</blockquote>
+<h3 id="23-case-and-complete-branches">2.3 <code>case</code> and Complete Branches</h3>
+<p>Use <code>case</code> to describe a selection among multiple mutually exclusive choices. In combinational logic, omitting <code>default</code> while leaving cases uncovered may also infer a latch.</p>
+<p><img alt="Decoder code using case" src="../../images/slide10_image04.png"></p>
+<p><img alt="Decoder simulation waveform" src="../../images/slide10_image05.png"></p>
+<p>Compare nested <code>if-else</code> and <code>case</code> statements with their synthesized selection structures. Nested <code>if-else</code> expresses priority and may produce a chain of multiplexers; <code>case</code> suits parallel choices without priority.</p>
+<p><img alt="Synthesized structure for nested if-else" src="../../images/slide11_image04.png"></p>
+<p><img alt="Nested if-else code" src="../../images/slide11_image05.png"></p>
+<p><img alt="Synthesized structure for case" src="../../images/slide11_image06.png"></p>
+<p><img alt="Case statement code" src="../../images/slide11_image07.png"></p>
+<h3 id="24-loops">2.4 Loops</h3>
+<p>Loops describe repeated operations. In a testbench, they are often used to generate repeated stimuli, as in this <code>repeat(12)</code> example:</p>
+<p><img alt="Repeat loop example" src="../../images/slide12_image04.png"></p>
+<hr>
+<h2 id="3-assignments-constants-and-variables">3. Assignments, Constants, and Variables</h2>
+<h3 id="31-three-assignment-forms">3.1 Three Assignment Forms</h3>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Example</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Continuous assignment</td>
+<td><code>assign A = 1'b0;</code></td>
+<td>Drives a <code>wire</code> and describes combinational logic</td>
+</tr>
+<tr>
+<td>Blocking assignment</td>
+<td><code>A = 1'b0;</code></td>
+<td>Used in <code>initial</code> or <code>always</code> blocks, usually for combinational logic</td>
+</tr>
+<tr>
+<td>Nonblocking assignment</td>
+<td><code>A &lt;= 1'b0;</code></td>
+<td>Used in <code>initial</code> or <code>always</code> blocks, usually for sequential logic</td>
+</tr>
+</tbody>
+</table>
+<p>In traditional Verilog, declare <code>A</code> as <code>reg</code> when assigning it inside a procedural block. Do not mix <code>=</code> and <code>&lt;=</code> in the same <code>always</code> block.</p>
+<h3 id="32-numeric-constants">3.2 Numeric Constants</h3>
+<p>A sized literal has the form <code>&lt;width&gt;'&lt;base&gt;&lt;value&gt;</code>, such as <code>4'b1010</code> or <code>8'h3A</code>. The base specifiers are <code>b/B</code> (binary), <code>o/O</code> (octal), <code>d/D</code> (decimal), and <code>h/H</code> (hexadecimal). An ordinary number without a base is decimal. An unsized integer literal is at least 32 bits wide.</p>
+<ul>
+<li><code>x</code> denotes an unknown state; <code>z</code> denotes high impedance. An uninitialized <code>reg</code> usually simulates as <code>X</code>, and an undriven <code>wire</code> usually simulates as <code>Z</code>.</li>
+<li>Put a minus sign before the width: <code>-4'd3</code> is legal; <code>4'd-3</code> is not.</li>
+<li>Use underscores to group digits for readability: <code>8'b0011_1010</code> is legal, but an underscore cannot be inserted between the width and base specifier.</li>
+</ul>
+<h3 id="33-parameters">3.3 Parameters</h3>
+<p>Use <code>parameter</code> to name constants and make code easier to read and maintain:</p>
+<div class="highlight"><pre><span></span><code><span class="k">parameter</span><span class="w"> </span><span class="n">p1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">expression1</span><span class="p">,</span><span class="w"> </span><span class="n">p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">expression2</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="34-wire-vs-reg">3.4 <code>wire</code> vs. <code>reg</code></h3>
+<ul>
+<li><strong><code>wire</code></strong> is a net type. It does not store state by itself and needs a driver, such as a continuous assignment. In traditional Verilog, module ports often default to net types unless declared otherwise. A <code>wire</code> cannot be the left-hand side of a procedural assignment inside an <code>initial</code> or <code>always</code> block.</li>
+<li><strong><code>reg</code></strong> is a variable type used as a procedural assignment target. Its simulated value is usually <code>X</code> until initialized. Declaring a signal as <code>reg</code> does not necessarily create a hardware register; the actual circuit depends on how the procedural block is written.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kt">wire</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="kt">wire</span><span class="w"> </span><span class="p">[</span><span class="mh">7</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="kt">wire</span><span class="w"> </span><span class="p">[</span><span class="mh">4</span><span class="o">:</span><span class="mh">1</span><span class="p">]</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="Wire declaration examples" src="../../images/slide17_image04.png"></p>
+<p>When using bit vectors in expressions, check <strong>width, two's-complement representation, and signedness</strong>. For example, <code>-1</code> stored in a 4-bit vector has the bit pattern <code>4'b1111</code>; interpreted as unsigned, that pattern represents 15.</p>
+<p>Check port directions, <code>wire</code>/<code>reg</code> types, and module connections. The following examples show common errors:</p>
+<p><img alt="Port direction declaration error" src="../../images/slide19_image04.png"></p>
+<p><img alt="Procedural assignment target type error" src="../../images/slide19_image05.png"></p>
+<p><img alt="Module port connection and type example" src="../../images/slide19_image06.png"></p>
+<p><img alt="Output port connection error" src="../../images/slide19_image07.png"></p>
+<h3 id="35-memory">3.5 Memory</h3>
+<p>A memory can be viewed as a set of equally wide elements addressed by an index. In traditional Verilog, a <code>reg</code> array can model it:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">reg</span><span class="w"> </span><span class="p">[</span><span class="n">n</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">memory_name</span><span class="w"> </span><span class="p">[</span><span class="n">m</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">];</span><span class="w"> </span><span class="c1">// m elements, n bits per element</span>
+
+<span class="kt">reg</span><span class="w"> </span><span class="p">[</span><span class="mh">2</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">Mema</span><span class="w"> </span><span class="p">[</span><span class="mh">4</span><span class="o">:</span><span class="mh">0</span><span class="p">];</span><span class="w">             </span><span class="c1">// 5 elements, 3 bits per element</span>
+<span class="n">Mema</span><span class="p">[</span><span class="mh">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">3</span><span class="mb">'b101</span><span class="p">;</span><span class="w">                 </span><span class="c1">// Write one element</span>
+</code></pre></div>
+<p>Specify an index when accessing an individual element. Use the code and waveform below to examine memory reads and writes:</p>
+<p><img alt="Memory simulation waveform" src="../../images/slide21_image04.png"></p>
+<p><img alt="Memory code example" src="../../images/slide21_image05.png"></p>
+<hr>
+<h2 id="4-operators">4. Operators</h2>
+<h3 id="41-concatenation-and-replication">4.1 Concatenation and Replication</h3>
+<p>The concatenation operator <code>{}</code> joins signals or bit slices in order. The replication operator repeats a group of bits a specified number of times.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">],</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="mh">2</span><span class="mb">'b10</span><span class="p">}</span><span class="w">  </span><span class="c1">// Concatenate the fields into one bit vector</span>
+<span class="p">{</span><span class="mh">4</span><span class="p">{</span><span class="n">w</span><span class="p">}}</span><span class="w">                 </span><span class="c1">// Equivalent to {w, w, w, w}</span>
+<span class="p">{</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="mh">2</span><span class="p">{</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">}}}</span><span class="w">         </span><span class="c1">// Equivalent to {b, x, y, x, y}</span>
+</code></pre></div>
+<p><img alt="Verilog operator precedence" src="../../images/slide22_image04.png"></p>
+<h3 id="42-conditions-and-logical-values">4.2 Conditions and Logical Values</h3>
+<p>When a numeric value is used as a condition, zero represents false and a nonzero value represents true. Compare these two condition forms with their simulation results:</p>
+<p><img alt="Conditional expression example 1" src="../../images/slide23_image05.png"></p>
+<p><img alt="Conditional expression example 2" src="../../images/slide23_image06.png"></p>
+<p><img alt="Conditional expression simulation 1" src="../../images/slide23_image07.png"></p>
+<p><img alt="Conditional expression simulation 2" src="../../images/slide23_image08.png"></p>
+<hr>
+<h2 id="5-common-pitfalls-and-fixes">5. Common Pitfalls and Fixes</h2>
+<h3 id="51-design-checklist">5.1 Design Checklist</h3>
+<ol>
+<li>Use a modular structure for complex systems instead of placing every function in one unstructured module.</li>
+<li>Check that constructs in synthesizable design code are supported by the target tool; keep simulation system tasks in the testbench.</li>
+<li>Cover all required paths in combinational <code>if</code> and <code>case</code> statements to avoid unintended latches.</li>
+<li>Use edge-triggered blocks that match the intended sequential logic; avoid mixing unrelated clock or trigger conditions in one block.</li>
+<li>Prefer nonblocking assignments in sequential logic to avoid simulation results affected by statement execution order.</li>
+</ol>
+<p>The sensitivity list of a sequential block must match the intended hardware. Do not mix a clock edge with an ordinary signal change as in <code>always @(posedge clk, in)</code>. For a dual-edge clock construct, confirm that the target device and synthesis tool support it. The blocking assignments below execute in sequence and do not exchange the old values of two registers:</p>
+<div class="highlight"><pre><span></span><code><span class="k">always</span><span class="w"> </span><span class="p">@(</span><span class="k">posedge</span><span class="w"> </span><span class="n">clk</span><span class="p">)</span><span class="w"> </span><span class="k">begin</span>
+<span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="k">end</span>
+</code></pre></div>
+<h3 id="52-combinational-loops">5.2 Combinational Loops</h3>
+<p>A combinational loop occurs when the output of combinational logic feeds back to its input through a path with no register. Find the feedback path in the code, tool message, and structure below:</p>
+<p><img alt="Combinational loop code" src="../../images/slide25_image04.png"></p>
+<p><img alt="Combinational loop tool message" src="../../images/slide25_image05.png"></p>
+<p><img alt="Combinational feedback path" src="../../images/slide25_image06.png"></p>
+<p><strong>Fix:</strong> Break the feedback path with a register, such as a D flip-flop, and update the state in a clocked process.</p>
+<p><img alt="Breaking a combinational loop with a register" src="../../images/slide26_image04.png"></p>
+<h3 id="53-multiple-drivers">5.3 Multiple Drivers</h3>
+<p>Multiple-driver errors can occur when more than one source drives the same signal at the same time. Use the gate-level connection, code, and tool error below to identify the drivers:</p>
+<p><img alt="Multiple-driver circuit" src="../../images/slide27_image04.png"></p>
+<p><img alt="Multiple-driver code" src="../../images/slide27_image06.png"></p>
+<p><img alt="Multiple-driver tool error" src="../../images/slide27_image08.png"></p>
+<p><strong>Fix:</strong> Use selection logic, such as a multiplexer (MUX), to choose the final source so that the signal has one driver.</p>
+<p><img alt="Resolving multiple drivers with selection logic" src="../../images/slide28_image05.png"></p>
+<hr>
+<h2 id="6-review-checklist">6. Review Checklist</h2>
+<ul>
+<li>Separate the responsibilities of the design module and testbench, and organize code into top-level and submodules.</li>
+<li>Choose <code>assign</code>, blocking assignments, or nonblocking assignments according to whether the logic is combinational or sequential.</li>
+<li>Check that <code>if-else</code> and <code>case</code> statements cover all required paths, and understand how priority affects synthesis.</li>
+<li>Check width and numeric interpretation when using constants, parameters, bit vectors, arrays, and concatenation.</li>
+<li>After synthesis, inspect warnings and circuit structure, especially for latches, combinational loops, and multiple drivers.</li>
+</ul></div>
+
+
+
+
+
+
+
+
+  <aside class="md-source-file">
+    
+    
+    
+      
+  
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Contributors">
+      
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+      
+    </span>
+    <nav>
+      baiyhsz
+    </nav>
+  </span>
+
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 Southern University of Science and Technology
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["search.suggest", "search.highlight", "content.tabs.link", "navigation.tabs", "navigation.top", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

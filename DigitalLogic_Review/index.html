@@ -1,0 +1,1641 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="数字逻辑实验课程资料">
+      
+      
+      
+        <link rel="canonical" href="https://cs207digitallogic.github.io/site/DigitalLogic_Review/">
+      
+      
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="zh">
+        
+          <link rel="alternate" href="../en/DigitalLogic_Review/" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>DigitalLogic Review - 数字逻辑课程</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#verilog" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="数字逻辑课程" class="md-header__button md-logo" aria-label="数字逻辑课程" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            数字逻辑课程
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              DigitalLogic Review
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="选择当前语言">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="zh" class="md-select__link">
+              中文
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../en/DigitalLogic_Review/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://cs207digitallogic.github.io" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repository
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../DigitalLogic_EnvironmentSetup/" class="md-tabs__link">
+          
+  
+  
+  实验
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../projects/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  课程项目
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../links/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  在线OJ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../resources/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  课程资源
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="数字逻辑课程" class="md-nav__button md-logo" aria-label="数字逻辑课程" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    数字逻辑课程
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://cs207digitallogic.github.io" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repository
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    实验
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    实验
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_EnvironmentSetup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1 环境搭建
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_VerilogBasics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2 Verilog 基础与结构化建模
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_Dataflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 数据流建模与 FPGA 验证
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_BehaviorModeling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 行为建模与数码管显示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_SequentialLogic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 5 时序逻辑——计数器与分频器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_DynamicDisplay/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 6 动态显示——跑马灯与数码管
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_ButtonDebounce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 7 按键消抖与边沿检测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_StateMachine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 8 状态机
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_ModuleIntegration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 9 模块集成
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_UART/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab10 串口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_Memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 11 存储器设计与 IP 核
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_StopwatchCore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo1——秒表核心
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_StopwatchControl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo2——秒表控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DigitalLogic_StopwatchIntegration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Demo3——系统集成
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程项目
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    在线OJ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程资源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学习目标
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-verilog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Verilog 设计要点
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Verilog 设计要点">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 核心概念
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 设计代码与仿真代码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-dut-testbench" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 DUT 与 Testbench
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-fsm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 有限状态机（FSM）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 建模方式与行为语句
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 建模方式与行为语句">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 三种建模层次
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-if-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 if-else 与优先级
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 case 与完整分支
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 循环语句
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 赋值语句、常量与变量
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 赋值语句、常量与变量">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 三种赋值方式
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 数值常量
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-parameter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 参数 parameter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-wire-reg" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 wire 与 reg
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 存储器 memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 运算符
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. 运算符">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 拼接与重复
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 条件判断与逻辑值
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 常见问题与改进方法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 常见问题与改进方法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 设计检查清单
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 组合逻辑环路
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 多驱动
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 复习要点
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<div><div class="toc">
+<ul>
+<li><a href="#verilog">Verilog 总结与常见设计问题</a><ul>
+<li><a href="#_1">学习目标</a></li>
+<li><a href="#1-verilog">1. Verilog 设计要点</a><ul>
+<li><a href="#11">1.1 核心概念</a></li>
+<li><a href="#12">1.2 设计代码与仿真代码</a></li>
+<li><a href="#13-dut-testbench">1.3 DUT 与 Testbench</a></li>
+<li><a href="#14-fsm">1.4 有限状态机（FSM）</a></li>
+</ul>
+</li>
+<li><a href="#2">2. 建模方式与行为语句</a><ul>
+<li><a href="#21">2.1 三种建模层次</a></li>
+<li><a href="#22-if-else">2.2 if-else 与优先级</a></li>
+<li><a href="#23-case">2.3 case 与完整分支</a></li>
+<li><a href="#24">2.4 循环语句</a></li>
+</ul>
+</li>
+<li><a href="#3">3. 赋值语句、常量与变量</a><ul>
+<li><a href="#31">3.1 三种赋值方式</a></li>
+<li><a href="#32">3.2 数值常量</a></li>
+<li><a href="#33-parameter">3.3 参数 parameter</a></li>
+<li><a href="#34-wire-reg">3.4 wire 与 reg</a></li>
+<li><a href="#35-memory">3.5 存储器 memory</a></li>
+</ul>
+</li>
+<li><a href="#4">4. 运算符</a><ul>
+<li><a href="#41">4.1 拼接与重复</a></li>
+<li><a href="#42">4.2 条件判断与逻辑值</a></li>
+</ul>
+</li>
+<li><a href="#5">5. 常见问题与改进方法</a><ul>
+<li><a href="#51">5.1 设计检查清单</a></li>
+<li><a href="#52">5.2 组合逻辑环路</a></li>
+<li><a href="#53">5.3 多驱动</a></li>
+</ul>
+</li>
+<li><a href="#6">6. 复习要点</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h1 id="verilog">Verilog 总结与常见设计问题</h1>
+<h2 id="_1">学习目标</h2>
+<ul>
+<li>区分被测设计（DUT）与测试平台（testbench），复习模块化设计与有限状态机。</li>
+<li>回顾门级、数据流和行为级建模，以及 <code>if-else</code>、<code>case</code>、循环和赋值语句。</li>
+<li>掌握常量、<code>wire</code>、<code>reg</code>、存储器和拼接运算符的基本用法。</li>
+<li>识别不完整分支、组合逻辑环路和多驱动等常见问题。</li>
+</ul>
+<hr>
+<h2 id="1-verilog">1. Verilog 设计要点</h2>
+<h3 id="11">1.1 核心概念</h3>
+<ul>
+<li><strong>设计与验证</strong>：区分 DUT（Design Under Test）和 testbench。</li>
+<li><strong>结构化设计</strong>：顶层模块可以实例化子模块，并通过端口连接。</li>
+<li><strong>逻辑类型</strong>：组合逻辑与时序逻辑。</li>
+<li><strong>语句</strong>：连续赋值、阻塞赋值、非阻塞赋值，以及 <code>if-else</code>、<code>case</code>、循环。</li>
+<li><strong>数据对象</strong>：<code>reg</code> 与 <code>wire</code>、变量与常量、数值进制、拼接 <code>{}</code>。</li>
+</ul>
+<h3 id="12">1.2 设计代码与仿真代码</h3>
+<p>编写 DUT 时，每条语句都应能由所用综合工具转换为目标硬件。<code>$display</code>、<code>$monitor</code>、<code>$strobe</code>、<code>$finish</code> 等系统任务用于仿真，应写在 testbench 中。<code>initial</code>、<code>fork...join</code>、UDP、task 和 function 的综合支持与具体写法、工具有关；使用前应查阅工具文档并检查综合结果。</p>
+<blockquote>
+<p><strong>设计建议</strong>：为系统设置明确的复位状态；使用 <code>case</code> 表达互斥选择，避免过深的嵌套 <code>if-else</code> 引入优先级和较长延迟；不要在同一个 <code>always</code> 块中混用阻塞赋值与非阻塞赋值，也不要让一个信号在多个 <code>always</code> 块中被赋值。</p>
+</blockquote>
+<h3 id="13-dut-testbench">1.3 DUT 与 Testbench</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>DUT</th>
+<th>Testbench</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作用</td>
+<td>实现待设计的电路功能</td>
+<td>产生激励并检查 DUT 输出</td>
+</tr>
+<tr>
+<td>端口</td>
+<td>通常有输入、输出端口</td>
+<td>顶层 testbench 通常没有输入、输出端口</td>
+</tr>
+<tr>
+<td>结构</td>
+<td>可作为顶层模块，实例化并连接子模块</td>
+<td>实例化 DUT，连接测试信号</td>
+</tr>
+<tr>
+<td>综合</td>
+<td>需要考虑能否映射为硬件</td>
+<td>仅用于仿真，可使用仿真语句</td>
+</tr>
+</tbody>
+</table>
+<p>结构化模块与 testbench 示例：</p>
+<p><img alt="结构化模块示例" src="../images/slide06_image04.png"></p>
+<p><img alt="Testbench 示例" src="../images/slide06_image05.png"></p>
+<h3 id="14-fsm">1.4 有限状态机（FSM）</h3>
+<p>有限状态机通常由<strong>下一状态组合逻辑、状态寄存器和输出组合逻辑</strong>构成。状态寄存器在时钟作用下更新，下一状态逻辑根据当前状态和输入决定后续状态。</p>
+<p><img alt="Moore 型有限状态机结构" src="../images/slide07_image04.png"></p>
+<hr>
+<h2 id="2">2. 建模方式与行为语句</h2>
+<h3 id="21">2.1 三种建模层次</h3>
+<table>
+<thead>
+<tr>
+<th>建模方式</th>
+<th>描述角度</th>
+<th>典型写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>门级建模</td>
+<td>从电路门级结构出发，连接门的引脚</td>
+<td><code>and</code>、<code>or</code>、<code>not</code>、<code>xor</code>、<code>xnor</code> 等门原语</td>
+</tr>
+<tr>
+<td>数据流建模</td>
+<td>描述信号之间的数据处理与流动</td>
+<td>连续赋值 <code>assign</code>，注意逻辑运算与位运算的区别</td>
+</tr>
+<tr>
+<td>行为级建模</td>
+<td>描述电路行为</td>
+<td><code>always</code> 过程块；在传统 Verilog 中，过程赋值目标声明为 <code>reg</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-if-else">2.2 <code>if-else</code> 与优先级</h3>
+<p><code>if-else</code> 可以表达条件之间的优先级：从上到下依次判断。嵌套条件可能形成较长的选择链。若各条件互斥且无需优先级，可考虑使用 <code>case</code>。</p>
+<p><img alt="使用 if-else 的计数器代码" src="../images/slide09_image04.png"></p>
+<p><img alt="计数器仿真波形" src="../images/slide09_image05.png"></p>
+<blockquote>
+<p><strong>注意</strong>：组合逻辑过程块的所有路径都应对输出赋值。若缺少 <code>else</code> 或其他分支赋值，可能综合出Latch。</p>
+</blockquote>
+<h3 id="23-case">2.3 <code>case</code> 与完整分支</h3>
+<p><code>case</code> 适合表达多路互斥选择。组合逻辑中若没有 <code>default</code>，且没有覆盖所有情况，同样可能综合出Latch。</p>
+<p><img alt="使用 case 的译码器代码" src="../images/slide10_image04.png"></p>
+<p><img alt="译码器仿真波形" src="../images/slide10_image05.png"></p>
+<p>比较嵌套 <code>if-else</code> 与 <code>case</code> 写法及其综合出的选择结构。嵌套 <code>if-else</code> 表达优先级，可能形成串接的多级选择器；<code>case</code> 适合无优先级的并列选择。</p>
+<p><img alt="嵌套 if-else 的综合结构" src="../images/slide11_image04.png"></p>
+<p><img alt="嵌套 if-else 代码" src="../images/slide11_image05.png"></p>
+<p><img alt="case 的综合结构" src="../images/slide11_image06.png"></p>
+<p><img alt="case 代码" src="../images/slide11_image07.png"></p>
+<h3 id="24">2.4 循环语句</h3>
+<p>循环可用于重复描述操作。在 testbench 中，循环常用于重复产生测试激励，例如下面的 <code>repeat(12)</code>：</p>
+<p><img alt="repeat 循环示例" src="../images/slide12_image04.png"></p>
+<hr>
+<h2 id="3">3. 赋值语句、常量与变量</h2>
+<h3 id="31">3.1 三种赋值方式</h3>
+<table>
+<thead>
+<tr>
+<th>方式</th>
+<th>示例</th>
+<th>典型用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续赋值</td>
+<td><code>assign A = 1'b0;</code></td>
+<td>对 <code>wire</code> 赋值，描述组合逻辑</td>
+</tr>
+<tr>
+<td>阻塞赋值</td>
+<td><code>A = 1'b0;</code></td>
+<td>用在 <code>initial</code> 或 <code>always</code> 块中，通常用于组合逻辑</td>
+</tr>
+<tr>
+<td>非阻塞赋值</td>
+<td><code>A &lt;= 1'b0;</code></td>
+<td>用在 <code>initial</code> 或 <code>always</code> 块中，通常用于时序逻辑</td>
+</tr>
+</tbody>
+</table>
+<p>在传统 Verilog 中，过程块内被赋值的 <code>A</code> 声明为 <code>reg</code>。不要在同一 <code>always</code> 块中混用 <code>=</code> 与 <code>&lt;=</code>。</p>
+<h3 id="32">3.2 数值常量</h3>
+<p>显式位宽常量写作 <code>&lt;位宽&gt;'&lt;进制&gt;&lt;数值&gt;</code>，如 <code>4'b1010</code>、<code>8'h3A</code>。进制标记包括 <code>b/B</code>（二进制）、<code>o/O</code>（八进制）、<code>d/D</code>（十进制）和 <code>h/H</code>（十六进制）。不写进制时，普通数字按十进制处理；未标明位宽的整数字面量至少为 32 位。</p>
+<ul>
+<li><code>x</code> 表示不确定状态，<code>z</code> 表示高阻态。未赋值的 <code>reg</code> 仿真值通常为 <code>X</code>，未驱动的 <code>wire</code> 通常为 <code>Z</code>。</li>
+<li>负号写在位宽之前：<code>-4'd3</code> 合法，<code>4'd-3</code> 不合法。</li>
+<li>下划线可分隔数字以便阅读：<code>8'b0011_1010</code> 合法；不能插在位宽和进制标记之间。</li>
+</ul>
+<h3 id="33-parameter">3.3 参数 <code>parameter</code></h3>
+<p><code>parameter</code> 为常量定义符号名称，有助于提高代码可读性和可维护性。声明形式如下：</p>
+<div class="highlight"><pre><span></span><code><span class="k">parameter</span><span class="w"> </span><span class="n">p1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">expression1</span><span class="p">,</span><span class="w"> </span><span class="n">p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">expression2</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="34-wire-reg">3.4 <code>wire</code> 与 <code>reg</code></h3>
+<ul>
+<li><strong><code>wire</code></strong> 是网络类型，本身不存储状态，需要被驱动，例如通过连续赋值。传统 Verilog 中，模块端口未另行指定类型时常默认为网络类型，不能作为 <code>initial</code> 或 <code>always</code> 块内过程赋值的左值。</li>
+<li><strong><code>reg</code></strong> 是过程赋值目标使用的变量类型，未初始化时仿真值通常为 <code>X</code>。<code>reg</code> 声明本身不代表综合后一定是寄存器，实际电路取决于过程块写法。</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kt">wire</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="kt">wire</span><span class="w"> </span><span class="p">[</span><span class="mh">7</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="kt">wire</span><span class="w"> </span><span class="p">[</span><span class="mh">4</span><span class="o">:</span><span class="mh">1</span><span class="p">]</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="wire 声明示例" src="../images/slide17_image04.png"></p>
+<p>位向量参与表达式运算时，要注意<strong>位宽、补码表示与有符号性</strong>。例如，4 位向量中的 <code>-1</code> 具有位型 <code>4'b1111</code>；将它按无符号数解释时，对应数值为 15。</p>
+<p>检查端口方向、<code>wire</code>/<code>reg</code> 类型和模块连接。以下示例分别展示常见报错：</p>
+<p><img alt="端口方向声明错误" src="../images/slide19_image04.png"></p>
+<p><img alt="过程赋值目标类型错误" src="../images/slide19_image05.png"></p>
+<p><img alt="模块端口连接与类型示例" src="../images/slide19_image06.png"></p>
+<p><img alt="输出端口连接报错" src="../images/slide19_image07.png"></p>
+<h3 id="35-memory">3.5 存储器 <code>memory</code></h3>
+<p>存储器可看成一组位宽相同、按下标寻址的单元，传统 Verilog 可用 <code>reg</code> 数组建模：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">reg</span><span class="w"> </span><span class="p">[</span><span class="n">n</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">memory_name</span><span class="w"> </span><span class="p">[</span><span class="n">m</span><span class="o">-</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">];</span><span class="w"> </span><span class="c1">// m 个单元，每个单元 n 位</span>
+
+<span class="kt">reg</span><span class="w"> </span><span class="p">[</span><span class="mh">2</span><span class="o">:</span><span class="mh">0</span><span class="p">]</span><span class="w"> </span><span class="n">Mema</span><span class="w"> </span><span class="p">[</span><span class="mh">4</span><span class="o">:</span><span class="mh">0</span><span class="p">];</span><span class="w">             </span><span class="c1">// 5 个单元，每个单元 3 位</span>
+<span class="n">Mema</span><span class="p">[</span><span class="mh">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">3</span><span class="mb">'b101</span><span class="p">;</span><span class="w">                 </span><span class="c1">// 写入其中一个单元</span>
+</code></pre></div>
+<p>访问单个存储单元时需要指定下标。结合下面的代码和波形观察存储器读写：</p>
+<p><img alt="存储器仿真波形" src="../images/slide21_image04.png"></p>
+<p><img alt="存储器代码示例" src="../images/slide21_image05.png"></p>
+<hr>
+<h2 id="4">4. 运算符</h2>
+<h3 id="41">4.1 拼接与重复</h3>
+<p>拼接运算符 <code>{}</code> 按顺序连接多个信号或位段；重复运算符将一组位重复指定次数。</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p">[</span><span class="mh">1</span><span class="o">:</span><span class="mh">0</span><span class="p">],</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="mh">2</span><span class="mb">'b10</span><span class="p">}</span><span class="w">  </span><span class="c1">// 将各段拼接为一个位向量</span>
+<span class="p">{</span><span class="mh">4</span><span class="p">{</span><span class="n">w</span><span class="p">}}</span><span class="w">                 </span><span class="c1">// 等价于 {w, w, w, w}</span>
+<span class="p">{</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="mh">2</span><span class="p">{</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">}}}</span><span class="w">         </span><span class="c1">// 等价于 {b, x, y, x, y}</span>
+</code></pre></div>
+<p><img alt="Verilog 运算符优先级" src="../images/slide22_image04.png"></p>
+<h3 id="42">4.2 条件判断与逻辑值</h3>
+<p>数值用于条件判断时，非零表示逻辑真，零表示逻辑假。比较下面两种条件写法与对应的仿真结果：</p>
+<p><img alt="条件表达式示例一" src="../images/slide23_image05.png"></p>
+<p><img alt="条件表达式示例二" src="../images/slide23_image06.png"></p>
+<p><img alt="条件表达式仿真结果一" src="../images/slide23_image07.png"></p>
+<p><img alt="条件表达式仿真结果二" src="../images/slide23_image08.png"></p>
+<hr>
+<h2 id="5">5. 常见问题与改进方法</h2>
+<h3 id="51">5.1 设计检查清单</h3>
+<ol>
+<li>复杂系统采用结构化设计，避免所有功能挤在一个未分层模块中。</li>
+<li>在需要综合的设计部分检查语句是否受目标工具支持；将仿真系统任务放到 testbench。</li>
+<li>组合逻辑的 <code>if</code>/<code>case</code> 分支应覆盖所有需要的情况，避免意外锁存器。</li>
+<li>时序逻辑使用合适的边沿触发写法，避免同一过程块中混用不合理的时钟或触发条件。</li>
+<li>时序逻辑优先使用非阻塞赋值，避免顺序执行产生与预期不符的仿真结果。</li>
+</ol>
+<p>时序块的敏感列表应与设计意图一致。避免将时钟边沿与普通信号变化混写成 <code>always @(posedge clk, in)</code>；双边沿时钟写法也需要确认目标器件和综合工具是否支持。下面的阻塞赋值写法会按顺序执行，不能用于交换两个寄存器的旧值：</p>
+<div class="highlight"><pre><span></span><code><span class="k">always</span><span class="w"> </span><span class="p">@(</span><span class="k">posedge</span><span class="w"> </span><span class="n">clk</span><span class="p">)</span><span class="w"> </span><span class="k">begin</span>
+<span class="w">    </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="k">end</span>
+</code></pre></div>
+<h3 id="52">5.2 组合逻辑环路</h3>
+<p>当组合逻辑的输出沿纯组合路径反馈到自身输入时，会形成组合逻辑环路。结合代码、工具提示和结构图找出反馈路径：</p>
+<p><img alt="组合逻辑环路代码" src="../images/slide25_image04.png"></p>
+<p><img alt="组合逻辑环路工具提示" src="../images/slide25_image05.png"></p>
+<p><img alt="组合逻辑反馈路径示意" src="../images/slide25_image06.png"></p>
+<p><strong>改进方法</strong>：通过寄存器（如 D 触发器）断开反馈路径，将状态更新放到时钟沿触发的过程块中。</p>
+<p><img alt="使用寄存器断开组合环路" src="../images/slide26_image04.png"></p>
+<h3 id="53">5.3 多驱动</h3>
+<p>当多个源同时驱动同一个信号时，可能产生多驱动错误。结合门级连接、代码和工具报错检查驱动来源：</p>
+<p><img alt="多驱动电路示意" src="../images/slide27_image04.png"></p>
+<p><img alt="多驱动代码示例" src="../images/slide27_image06.png"></p>
+<p><img alt="多驱动工具报错" src="../images/slide27_image08.png"></p>
+<p><strong>改进方法</strong>：让一个选择逻辑决定该信号的最终来源，例如使用多路选择器（MUX），确保该信号只有一个驱动点。</p>
+<p><img alt="使用选择逻辑解决多驱动" src="../images/slide28_image05.png"></p>
+<hr>
+<h2 id="6">6. 复习要点</h2>
+<ul>
+<li>明确设计模块和测试平台的职责，按顶层与子模块组织代码。</li>
+<li>依据组合逻辑或时序逻辑选择 <code>assign</code>、阻塞赋值或非阻塞赋值。</li>
+<li>检查 <code>if-else</code> 与 <code>case</code> 是否完整，并理解优先级对综合结构的影响。</li>
+<li>使用常量、参数、位向量、数组和拼接运算符时核对位宽与数值含义。</li>
+<li>综合后检查警告和电路结构，重点排查锁存器、组合逻辑环路和多驱动。</li>
+</ul></div>
+
+
+
+
+
+
+
+
+  <aside class="md-source-file">
+    
+    
+    
+      
+  
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="贡献者">
+      
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 4a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4"/></svg>
+      
+    </span>
+    <nav>
+      baiyhsz
+    </nav>
+  </span>
+
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 南方科技大学
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["search.suggest", "search.highlight", "content.tabs.link", "navigation.tabs", "navigation.top", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>
